@@ -9,7 +9,7 @@ FROM python:3.12-slim
 WORKDIR /app
 COPY --from=builder /opt/venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
-RUN useradd --create-home appuser
+RUN useradd --create-home appuser1
 COPY app.py .
-USER appuser
+USER appuser1
 CMD ["python" , "app.py"]
