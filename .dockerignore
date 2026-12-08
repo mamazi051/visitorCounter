@@ -8,4 +8,5 @@ venv
 README.md
 Dockerfile
 docker-compose*.yml
-nginx.conf
+nginx*.conf
+docs/

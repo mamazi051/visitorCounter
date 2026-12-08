@@ -16,9 +16,9 @@ Client -> Nginx (Reverse Proxy, Port 80) -> Flask App (Port 5000) -> Redis (Pers
   - `docker-compose.yml` + `nginx.conf`: Local development with `build: .` and `redis-commander` on `redis.hooram.test`.
   - `docker-compose.prod.yml` + `nginx.prod.conf`: Production setup pulling the pre-built image from Docker Hub with `restart: unless-stopped` and without exposing database admin tools.
 - **CI/CD Pipeline (GitHub Actions):**
-![CI/CD pipeline](docs/pipeline.png)
   - **CI (`build-and-push`):** Automatically builds and pushes the Docker image to Docker Hub tagged with both `latest` and the commit SHA on every push to `main`.
   - **CD (`deploy`):** Tested end-to-end on a Linux environment via a GitHub Self-hosted Runner (`docker compose pull && docker compose up -d && docker image prune -f`). For security, the self-hosted runner was removed before making this repository public, and the `deploy` job is gated behind `workflow_dispatch`.
+![CI/CD pipeline](docs/pipeline.png)
 
 ## Quick Start (Local Development)
 
@@ -26,6 +26,7 @@ Client -> Nginx (Reverse Proxy, Port 80) -> Flask App (Port 5000) -> Redis (Pers
 git clone https://github.com/mamazi051/visitorCounter.git
 cd visitorCounter
 docker compose up -d --build
+curl -H 'Hosts: hooram.test" http://localhost
 ```
 
 ## Production Run
@@ -36,4 +37,4 @@ docker compose -f docker-compose.prod.yml up -d
 
 ## Docker Hub Image
 
-`mamazi051/visit-counter:latest`i
+`mamazi051/visit-counter:latest`
