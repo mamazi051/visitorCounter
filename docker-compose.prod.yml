@@ -10,7 +10,7 @@ services:
       - web
 
   web:
-    image: YOUR_DOCKER_USERNAME/visit-counter:latest
+    image: mamazi051/visit-counter:latest
     restart: unless-stopped
     depends_on:
       - redis
