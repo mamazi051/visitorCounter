@@ -1,9 +1,10 @@
-name: Build and Push Docker Image
+name: Build, Push and Deploy
 
 on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 jobs:
   build-and-push:
@@ -27,3 +28,15 @@ jobs:
           tags: |
             ${{ secrets.DOCKER_USERNAME }}/visit-counter:latest
             ${{ secrets.DOCKER_USERNAME }}/visit-counter:${{ github.sha }}
+
+  deploy:
+    needs: build-and-push
+    runs-on: self-hosted
+
+    steps:
+      - name: Deploy updated containers
+        run: |
+          cd ~/deploy/visitorCounter
+          docker compose pull
+          docker compose up -d
+          docker image prune -f
